@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Build artifacts
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.pyrocprof-*.json
+.pyrocprof-*.csv
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/

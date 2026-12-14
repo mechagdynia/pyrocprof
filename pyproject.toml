@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyrocprof"
+version = "0.1.0"
+description = "Lightweight, zero-dependency Python wrapper around the rocprofv3 CLI (ROCm rocprofiler-sdk)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mechagdynia" }]
+keywords = ["rocprofiler", "rocprofv3", "rocm", "profiling", "amd", "gpu", "roctx"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Debuggers",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[project.scripts]
+pyrocprof = "pyrocprof.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mechagdynia/pyrocprof"
+Issues = "https://github.com/mechagdynia/pyrocprof/issues"
+Upstream = "https://github.com/ROCm/rocm-systems"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pyrocprof = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+# JSON parsers legitimately handle dynamically-typed decoded JSON.
+"src/pyrocprof/parser.py" = ["ANN401"]
+# ROCm's own environment variable is spelled "ROCm_ROOT" (mixed case).
+"src/pyrocprof/environment.py" = ["SIM112"]
+"src/pyrocprof/roctx.py" = ["SIM112"]
+# Test helpers forward arbitrary keyword arguments to profile_command.
+"tests/test_cli.py" = ["ANN401"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+[tool.coverage.run]
+source = ["pyrocprof"]
+branch = true
