@@ -1,5 +1,14 @@
 # pyrocprof
 
+[![PyPI version](https://img.shields.io/pypi/v/pyrocprof.svg)](https://pypi.org/project/pyrocprof/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pyrocprof.svg)](https://pypi.org/project/pyrocprof/)
+[![CI](https://github.com/mechagdynia/pyrocprof/actions/workflows/ci.yml/badge.svg)](https://github.com/mechagdynia/pyrocprof/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
+[![ROCm](https://img.shields.io/badge/ROCm-6.0%2B%20%7C%207.x-ED1C24.svg)](https://rocm.docs.amd.com/)
+[![Docker](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/mechagdynia/pyrocprof/pkgs/container/pyrocprof)
+[![Docker Build](https://github.com/mechagdynia/pyrocprof/actions/workflows/docker.yml/badge.svg)](https://github.com/mechagdynia/pyrocprof/actions/workflows/docker.yml)
+
 **Lightweight, zero-dependency Python wrapper around the `rocprofv3` CLI (ROCm rocprofiler-sdk)**
 
 Running `rocprofv3` from Python or CI is painful: its raw JSON/CSV traces are verbose and full of mangled kernel IDs, `roctx` markers need `PYTHONPATH` hacks on Python 3.10–3.14, and there's no clean way to check whether `rocprofv3` and `/dev/kfd` actually work. `pyrocprof` solves all three — it profiles commands cleanly from Python/CLI, parses real traces into demangled kernel names and millisecond durations, and exposes `roctx` mark/range context managers with zero runtime dependencies.
@@ -32,6 +41,30 @@ pip install pyrocprof
 ```
 
 Requires Python 3.10–3.14. ROCm 6.0+ with `rocprofv3` is needed for profiling; the parsers and environment detection work without ROCm installed.
+
+### Docker
+
+A prebuilt image is published to GitHub Container Registry on every push to `main` and on version tags:
+
+```bash
+# Pull the latest image
+docker pull ghcr.io/mechagdynia/pyrocprof:latest
+
+# Check your ROCm environment inside a ROCm-enabled container
+docker run --rm \
+  --device=/dev/kfd --device=/dev/dri \
+  -v /opt/rocm:/opt/rocm:ro \
+  ghcr.io/mechagdynia/pyrocprof:latest doctor
+
+# Profile a command (mount your code into the container)
+docker run --rm \
+  --device=/dev/kfd --device=/dev/dri \
+  -v /opt/rocm:/opt/rocm:ro \
+  -v "$PWD:/work" -w /work \
+  ghcr.io/mechagdynia/pyrocprof:latest run -- python3 my_app.py
+```
+
+The image entrypoint is `pyrocprof`, so any subcommand works directly: `docker run --rm ghcr.io/mechagdynia/pyrocprof:latest doctor`.
 
 ## Quick Start
 
