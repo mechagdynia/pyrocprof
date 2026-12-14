@@ -5,7 +5,7 @@
 [![CI](https://github.com/mechagdynia/pyrocprof/actions/workflows/ci.yml/badge.svg)](https://github.com/mechagdynia/pyrocprof/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
-[![ROCm](https://img.shields.io/badge/ROCm-6.0%2B%20%7C%207.x-ED1C24.svg)](https://rocm.docs.amd.com/)
+[![ROCm](https://img.shields.io/badge/ROCm-6.0%2B-ED1C24.svg)](https://rocm.docs.amd.com/)
 [![Docker](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/mechagdynia/pyrocprof/pkgs/container/pyrocprof)
 [![Docker Build](https://github.com/mechagdynia/pyrocprof/actions/workflows/docker.yml/badge.svg)](https://github.com/mechagdynia/pyrocprof/actions/workflows/docker.yml)
 
