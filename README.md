@@ -348,4 +348,4 @@ MIT License — see [LICENSE](LICENSE) file for details.
 
 - **ROCm/rocprofiler-sdk** — the underlying profiling infrastructure (now archived; maintained in ROCm/rocm-systems)
 - **rocprofv3** — the command-line profiling tool this wrapper orchestrates
-- **AMD ROCm team** — for the comprehensive profiling SDK
+- **AMD ROCm team** — for the comprehensive profiling SDK# coderabbit probe
